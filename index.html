@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Hoja de vida de Winston Junior Rodríguez Stand, Senior Backend Software Engineer.">
+  <title>Winston Rodríguez | Senior Backend Engineer</title>
+  <style>
+    :root {
+      --ink: #172033;
+      --muted: #687083;
+      --paper: #f7f5f0;
+      --white: #fff;
+      --line: #dedbd3;
+      --accent: #dbff4a;
+      --blue: #3d5afe;
+      --dark: #20293a;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--paper);
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .shell {
+      width: min(1180px, calc(100% - 48px));
+      margin: 0 auto;
+    }
+
+    header {
+      height: 76px;
+      display: flex;
+      align-items: center;
+      border-bottom: 1px solid var(--line);
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .brand {
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 28px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .nav-links a { position: relative; }
+
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 100%;
+      bottom: -6px;
+      height: 2px;
+      background: var(--ink);
+      transition: right .2s;
+    }
+
+    .nav-links a:hover::after { right: 0; }
+
+    .hero {
+      min-height: 620px;
+      display: grid;
+      grid-template-columns: 1.18fr .82fr;
+      align-items: center;
+      gap: 48px;
+      padding: 74px 0;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 22px;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 34px;
+      height: 2px;
+      background: var(--ink);
+    }
+
+    h1 {
+      max-width: 760px;
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(58px, 8vw, 112px);
+      font-weight: 400;
+      line-height: .82;
+      letter-spacing: -5px;
+    }
+
+    h1 em {
+      color: var(--blue);
+      font-weight: 400;
+    }
+
+    .hero-copy {
+      max-width: 540px;
+      margin: 32px 0;
+      color: var(--muted);
+      font-size: 18px;
+      line-height: 1.65;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
+      padding: 0 22px;
+      border: 1px solid var(--ink);
+      border-radius: 2px;
+      font-size: 13px;
+      font-weight: 800;
+      transition: transform .2s, box-shadow .2s;
+    }
+
+    .button.primary {
+      background: var(--ink);
+      color: var(--white);
+    }
+
+    .button:hover {
+      transform: translateY(-3px);
+      box-shadow: 5px 5px 0 var(--accent);
+    }
+
+    .portrait-wrap {
+      display: grid;
+      justify-items: end;
+    }
+
+    .portrait {
+      width: min(410px, 100%);
+      aspect-ratio: 4 / 5;
+      position: relative;
+      overflow: hidden;
+      background: var(--dark);
+      border-radius: 48% 48% 4px 4px;
+    }
+
+    .portrait img {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;
+      object-position: center 18%;
+    }
+
+    .status {
+      margin-top: 14px;
+      padding: 12px 16px;
+      background: var(--accent);
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    section { padding: 92px 0; }
+
+    .section-label {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin: 0 0 46px;
+      font-size: 12px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    .section-label span {
+      color: var(--blue);
+      font-weight: 800;
+    }
+
+    .section-label::after {
+      content: "";
+      height: 1px;
+      flex: 1;
+      background: var(--line);
+    }
+
+    .about {
+      background: var(--white);
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: .7fr 1.3fr;
+      gap: 64px;
+    }
+
+    .about h2,
+    .experience h2 {
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(38px, 5vw, 64px);
+      font-weight: 400;
+      line-height: 1;
+      letter-spacing: -2px;
+    }
+
+    .about-text {
+      color: var(--muted);
+      font-size: 18px;
+      line-height: 1.75;
+    }
+
+    .about-text p:first-child { margin-top: 0; }
+
+    .facts {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 18px;
+      margin-top: 36px;
+    }
+
+    .fact {
+      padding-top: 18px;
+      border-top: 3px solid var(--ink);
+    }
+
+    .fact strong {
+      display: block;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 34px;
+    }
+
+    .fact span {
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    .experience-grid {
+      display: grid;
+      grid-template-columns: .7fr 1.3fr;
+      gap: 64px;
+    }
+
+    .timeline { border-top: 1px solid var(--line); }
+
+    .job {
+      display: grid;
+      grid-template-columns: 150px 1fr;
+      gap: 24px;
+      padding: 30px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .job time {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .job h3 {
+      margin: 0 0 8px;
+      font-size: 20px;
+    }
+
+    .job p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    .skills {
+      background: var(--ink);
+      color: var(--white);
+    }
+
+    .skills .section-label::after { background: #465068; }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+    }
+
+    .skill {
+      min-height: 138px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 22px;
+      border: 1px solid #465068;
+    }
+
+    .skill span {
+      color: var(--accent);
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 42px;
+    }
+
+    .skill strong { font-size: 14px; }
+
+    footer {
+      padding: 70px 0 30px;
+      background: var(--accent);
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: end;
+      gap: 30px;
+    }
+
+    footer h2 {
+      margin: 0 0 18px;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(48px, 7vw, 84px);
+      font-weight: 400;
+      letter-spacing: -4px;
+    }
+
+    footer .email {
+      font-size: 18px;
+      border-bottom: 2px solid var(--ink);
+    }
+
+    .social {
+      display: flex;
+      gap: 16px;
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .copyright {
+      margin-top: 70px;
+      padding-top: 20px;
+      border-top: 1px solid rgba(23,32,51,.25);
+      color: rgba(23,32,51,.7);
+      font-size: 12px;
+    }
+
+    @media (max-width: 850px) {
+      .shell { width: min(100% - 32px, 1180px); }
+      .nav-links { display: none; }
+      .hero { grid-template-columns: 1fr; padding: 56px 0; }
+      h1 { letter-spacing: -3px; }
+      .portrait-wrap { justify-items: start; }
+      .portrait { width: min(360px, 100%); }
+      .about-grid, .experience-grid { grid-template-columns: 1fr; gap: 28px; }
+      .skills-grid { grid-template-columns: repeat(2, 1fr); }
+      .footer-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 520px) {
+      section { padding: 68px 0; }
+      h1 { font-size: 58px; }
+      .hero-copy { font-size: 16px; }
+      .facts { grid-template-columns: 1fr; }
+      .job { grid-template-columns: 1fr; gap: 8px; }
+      .skills-grid { grid-template-columns: 1fr; }
+      footer h2 { letter-spacing: -2px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav class="shell" aria-label="Navegación principal">
+      <a class="brand" href="#inicio">WR.</a>
+      <div class="nav-links">
+        <a href="#perfil">Perfil</a>
+        <a href="#experiencia">Experiencia</a>
+        <a href="#habilidades">Habilidades</a>
+        <a href="#contacto">Contacto</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="inicio">
+    <div class="hero shell">
+      <div>
+        <div class="eyebrow">Disponible para nuevas oportunidades</div>
+        <h1>Winston<br><em>Rodríguez.</em></h1>
+        <p class="hero-copy">
+          Senior Backend Software Engineer especializado en .NET Core, ASP.NET Core,
+          Azure y SQL Server, con enfoque en arquitectura limpia y soluciones escalables.
+          Experiencia integrando IA con Anthropic Claude y Claude Code para acelerar
+          el desarrollo, revisar código y arquitectura, y explorar flujos con agentes y APIs.
+        </p>
+        <div class="actions">
+          <a class="button primary" href="#experiencia">Ver experiencia</a>
+          <a class="button" href="#contacto">Contactar</a>
+        </div>
+      </div>
+      <div class="portrait-wrap" aria-label="Retrato de Winston Rodríguez">
+        <div class="portrait">
+          <img src="1798050793504.png" alt="Winston Junior Rodríguez Stand">
+        </div>
+        <div class="status">● Abierto a oportunidades</div>
+      </div>
+    </div>
+
+    <section class="about" id="perfil">
+      <div class="shell">
+        <p class="section-label"><span>01</span> Perfil</p>
+        <div class="about-grid">
+          <h2>Diseño con propósito, construyo con detalle.</h2>
+          <div class="about-text">
+            <p>
+              Soy ingeniero de sistemas con maestría en Diseño y Gestión de Proyectos
+              Tecnológicos y más de nueve años de experiencia en desarrollo y arquitectura
+              de software backend. Aplico Clean Architecture, Domain-Driven Design y buenas
+              prácticas de clean coding para crear soluciones seguras, mantenibles y de alto
+              rendimiento con el ecosistema .NET, SQL Server y Azure.
+              Integro conocimientos de inteligencia artificial y ingeniería asistida por IA
+              en mi flujo de trabajo diario con Anthropic Claude, Claude Code y Claude
+              Integration, aplicándolos para acelerar el desarrollo, mejorar la revisión de
+              arquitectura y código, y explorar soluciones basadas en agentes y APIs.
+            </p>
+            <div class="facts">
+              <div class="fact"><strong>+9</strong><span>Años de experiencia</span></div>
+              <div class="fact"><strong>.NET</strong><span>Backend principal</span></div>
+              <div class="fact"><strong>Azure</strong><span>Cloud & servicios</span></div>
+              <div class="fact"><strong>IA</strong><span>Ingeniería asistida</span></div>
+              <div class="fact"><strong>Claude</strong><span>Code & integration</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="experience" id="experiencia">
+      <div class="shell">
+        <p class="section-label"><span>02</span> Trayectoria</p>
+        <div class="experience-grid">
+          <h2>Experiencia & formación.</h2>
+          <div class="timeline">
+            <article class="job">
+              <time>Oct. 2021 — Actualidad</time>
+              <div>
+                <h3>Senior Technical Consultant · Perficient</h3>
+                <p>Asignado a un cliente del sector salud de Puerto Rico. Participación en diseño y desarrollo de proyectos, además de soporte y mantenimiento de aplicaciones con .NET, ASP.NET Core, Web API, SQL Server, SSIS, Azure Functions y Angular.</p>
+              </div>
+            </article>
+            <article class="job">
+              <time>Nov. 2020 — Oct. 2021</time>
+              <div>
+                <h3>Solution Consultant II · Sophos Solutions</h3>
+                <p>Participación en el diseño, desarrollo y mantenimiento del core bancario para el sector financiero bajo Scrum, usando .NET Core, microservicios, Angular, SQL Server, Azure Functions y integraciones REST.</p>
+              </div>
+            </article>
+            <article class="job">
+              <time>Ago. 2019 — Nov. 2020</time>
+              <div>
+                <h3>Ingeniero Especialista · Redsis</h3>
+                <p>Soporte y mantenimiento de software propietario, levantamiento de información con clientes e implementación y soporte de la plataforma OnBase.</p>
+              </div>
+            </article>
+            <article class="job">
+              <time>May. 2018 — Jun. 2019</time>
+              <div>
+                <h3>Analista de desarrollo de software · Redsis</h3>
+                <p>Desarrollo y mantenimiento de aplicaciones con .NET, WPF, WCF, Xamarin, SQL Server, React JS y sistemas POS; levantamiento de requerimientos y gestión de nuevos aplicativos.</p>
+              </div>
+            </article>
+            <article class="job">
+              <time>Sep. 2016 — Ene. 2018</time>
+              <div>
+                <h3>Desarrollador de software · Lahendus Company</h3>
+                <p>Desarrollo de portales administrativos y aplicaciones móviles usando CodeIgniter, PHP, MySQL, Ionic, JavaScript y WordPress.</p>
+              </div>
+            </article>
+            <article class="job">
+              <time>Formación</time>
+              <div>
+                <h3>Maestría y educación universitaria</h3>
+                <p>Máster Universitario en Diseño y Gestión de Proyectos Tecnológicos · UNIR (2021–2023). Ingeniería de Sistemas · Universidad de la Costa CUC (2014–2019). Especialización en Ingeniería de Software · UNIR (2026–2027).</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="skills" id="habilidades">
+      <div class="shell">
+        <p class="section-label"><span>03</span> Habilidades</p>
+        <div class="skills-grid">
+          <div class="skill"><span>01</span><strong>.NET Core & ASP.NET Core</strong></div>
+          <div class="skill"><span>02</span><strong>Azure & SQL Server</strong></div>
+          <div class="skill"><span>03</span><strong>Clean Architecture & DDD</strong></div>
+          <div class="skill"><span>04</span><strong>IA: Claude & agentes</strong></div>
+          <div class="skill"><span>05</span><strong>Microsoft Certified: Azure Fundamentals</strong></div>
+          <div class="skill"><span>06</span><strong>Claude Academy: Platform & AI Fluency</strong></div>
+          <div class="skill"><span>07</span><strong>Español: nativo</strong></div>
+          <div class="skill"><span>08</span><strong>Inglés: profesional</strong></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="contacto">
+    <div class="shell">
+      <div class="footer-grid">
+        <div>
+          <h2>Hagamos algo juntos.</h2>
+          <a class="email" href="mailto:wrodriguezstd@hotmail.com">wrodriguezstd@hotmail.com</a>
+          <br><br>
+          <a class="email" href="tel:+573008527990">+57 300 852 7990</a>
+        </div>
+        <div class="social">
+          <a href="https://www.linkedin.com/in/winston-junior-rodríguez-stand-081910132" aria-label="LinkedIn">LINKEDIN ↗</a>
+          <a href="https://github.com/WinstonR96" aria-label="GitHub">GITHUB ↗</a>
+        </div>
+      </div>
+      <div class="copyright">© 2026 Winston Rodríguez. Todos los derechos reservados.</div>
+    </div>
+  </footer>
+</body>
+</html>
